@@ -4,8 +4,9 @@ import Inventory from './pages/Inventory'
 import Shipments from './pages/Shipments'
 import RouteOptimizer from './pages/RouteOptimizer'
 import ContainerPacking from './pages/ContainerPacking'
-import Scheduler from './pages/Scheduler'
+
 import Analytics from './pages/Analytics'
+import ProductDirectory from './pages/ProductDirectory'
 
 
 function SidebarItem({ to, icon, label }) {
@@ -41,7 +42,8 @@ function App() {
             <SidebarItem to="/route" icon="📍" label="Routes" />
             <div className="pt-4 pb-2 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Optimizers</div>
             <SidebarItem to="/packing" icon="🍱" label="Packing" />
-            <SidebarItem to="/scheduler" icon="📅" label="Schedule" />
+            <SidebarItem to="/directory" icon="📋" label="Directory" />
+
 
           </nav>
 
@@ -82,8 +84,9 @@ function App() {
                 <Route path="/shipments" element={<Shipments />} />
                 <Route path="/route" element={<RouteOptimizer />} />
                 <Route path="/packing" element={<ContainerPacking />} />
-                <Route path="/scheduler" element={<Scheduler />} />
+
                 <Route path="/analytics" element={<Analytics />} />
+                <Route path="/directory" element={<ProductDirectory />} />
 
               </Routes>
             </div>

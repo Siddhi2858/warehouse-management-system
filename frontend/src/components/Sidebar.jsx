@@ -10,9 +10,10 @@ const links = [
   { to: '/shipments',     icon: Truck,           label: 'Shipments',        dsa: 'Max Heap' },
   { to: '/routes',        icon: MapPin,          label: 'Route Optimizer',  dsa: 'Dijkstra' },
   { to: '/packing',       icon: Box,             label: 'Container Packing',dsa: 'Knapsack DP' },
-  { to: '/scheduler',     icon: Calendar,        label: 'Scheduler',        dsa: 'Topo Sort' },
+
   { to: '/analytics',     icon: BarChart2,       label: 'Analytics',        dsa: 'Sorting' },
-  { to: '/dsa-reference', icon: BookOpen,        label: 'DSA Reference',    dsa: 'All' },
+  { to: '/directory',     icon: Box,             label: 'Directory',        dsa: 'Search' },
+
 ]
 
 export default function Sidebar() {

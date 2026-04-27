@@ -33,15 +33,20 @@ export default function Inventory() {
   const [msg, setMsg]           = useState({ text: '', type: '' })
   
   const [modal, setModal] = useState({ open: false, item: null, priority: 50 })
+  const [shipments, setShipments] = useState([])
 
   const flash = (text, type='success') => { setMsg({text, type}); setTimeout(() => setMsg({text:'', type:''}), 4000) }
 
   const load = async () => {
     try {
-      const r = await axios.get('/api/inventory');
+      const [r, t, s] = await Promise.all([
+        axios.get('/api/inventory'),
+        axios.get('/api/inventory/tree'),
+        axios.get('/api/shipment')
+      ]);
       setProducts(r.data.products);
-      const t = await axios.get('/api/inventory/tree');
       setTree(t.data.tree);
+      setShipments(s.data.shipments || []);
     } catch (e) { console.error(e) }
   }
 
@@ -60,15 +65,21 @@ export default function Inventory() {
 
   const confirmShip = async () => {
     const pVal = parseInt(modal.priority);
+    // Optimistically close modal to fulfill "should get close" immediately
+    const targetItem = modal.item;
+    setModal({ open: false, item: null, priority: 50 });
+    
     try {
       await axios.post('/api/inventory/ship-item', { 
-        id: modal.item.id, 
-        priority: pVal // Explicitly sending as integer
+        id: targetItem.id, 
+        priority: pVal
       });
-      setModal({ open: false, item: null, priority: 50 });
       load();
-      flash(`🚀 Shipped with Priority ${pVal}!`);
-    } catch (e) { flash('Insufficient stock', 'error') }
+      flash(`🚀 Shipped ${targetItem.name} with Priority ${pVal}!`);
+    } catch (e) { 
+      flash(e.response?.data?.error || 'Insufficient stock', 'error');
+      load(); // Reload to sync state if failed
+    }
   }
 
   const handleDelete = async (id) => {
@@ -210,7 +221,11 @@ export default function Inventory() {
                     <div className="w-6 h-6 bg-slate-100 rounded text-[10px] flex items-center justify-center font-bold text-slate-600 border border-slate-200">{p.zone}</div>
                   </td>
                   <td className="table-cell text-right pr-6 space-x-3">
-                    <button onClick={() => setModal({open:true, item:p, priority:50})} className="text-indigo-600 font-bold text-xs hover:bg-indigo-50 px-3 py-1.5 rounded-lg transition-all">🚀 Ship Item</button>
+                    {shipments.some(s => s.name === p.name) ? (
+                      <span className="text-[10px] font-bold text-orange-500 uppercase bg-orange-50 px-3 py-1.5 rounded-lg border border-orange-100">In Queue</span>
+                    ) : (
+                      <button onClick={() => setModal({open:true, item:p, priority:50})} className="text-indigo-600 font-bold text-xs hover:bg-indigo-50 px-3 py-1.5 rounded-lg transition-all">🚀 Ship Item</button>
+                    )}
                     <button onClick={() => handleDelete(p.id)} className="text-slate-400 hover:text-red-500 transition-colors">🗑️</button>
                   </td>
                 </tr>

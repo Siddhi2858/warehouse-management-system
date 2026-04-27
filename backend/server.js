@@ -5,7 +5,7 @@ const inventoryRoutes = require('./routes/inventory');
 const shipmentRoutes = require('./routes/shipment');
 const graphRoutes = require('./routes/graph');
 const knapsackRoutes = require('./routes/knapsack');
-const schedulerRoutes = require('./routes/scheduler');
+
 
 const app = express();
 app.use(cors());
@@ -19,7 +19,7 @@ app.use('/api/inventory', inventoryRoutes);
 app.use('/api/shipment', shipmentRoutes);
 app.use('/api/graph', graphRoutes);
 app.use('/api/knapsack', knapsackRoutes);
-app.use('/api/scheduler', schedulerRoutes);
+
 
 app.get('/api/health', async (req, res) => {
   try {

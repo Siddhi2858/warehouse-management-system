@@ -5,7 +5,6 @@
 #include "inventory/avl_tree.cpp"
 #include "shipment/max_heap.cpp"
 #include "graph/dijkstra.cpp"
-#include "graph/topo_sort.cpp"
 #include "dp/knapsack.cpp"
 #include "hashing/hash_table.cpp"
 
@@ -47,14 +46,6 @@ int main(int argc, char* argv[]) {
             if (action == "route") {
                 g.addEdge(data["from"], data["to"], data["weight"]);
                 response = g.dijkstra(data["from"], data["to"]);
-            }
-        }
-        else if (module == "scheduler") {
-            static Scheduler s;
-            if (action == "order") {
-                std::vector<std::pair<int, int>> edges;
-                for (auto& edge : data["edges"]) edges.push_back({edge["from"], edge["to"]});
-                response = s.kahnTopoSort(data["n"], edges);
             }
         }
         else if (module == "knapsack") {
